@@ -1,0 +1,98 @@
+{
+  "source_body": "C:\\Users\\nullyks\\Downloads\\kera_ilma_kaheksandikuta_ultrasile.stl",
+  "source_sector": "C:\\Users\\nullyks\\Downloads\\kera_kaheksandik_ultrasile.stl",
+  "magnet_diameter_mm": 15.2,
+  "magnet_depth_mm": 1.2,
+  "magnet_centers": {
+    "x0_contact_plane": [
+      0.0,
+      36.0,
+      36.0
+    ],
+    "y0_contact_plane": [
+      36.0,
+      0.0,
+      36.0
+    ]
+  },
+  "notes": [
+    "Cut plane is z=0.",
+    "The lower half is a complete hemisphere and has no magnet pockets.",
+    "The upper missing-sector half and octant sector have matching pockets on x=0 and y=0 only.",
+    "No magnet pockets were cut on z=0, the hemisphere glue plane."
+  ],
+  "outputs": {
+    "kera_poolkera_taielik.stl": {
+      "vertices": 194008,
+      "faces": 388012,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "body_count": 1,
+      "volume_mm3": 1286170.0865813054,
+      "bounds_mm": [
+        [
+          -84.99887,
+          -84.99887,
+          -84.99887
+        ],
+        [
+          84.99428,
+          84.99428,
+          0.0
+        ]
+      ],
+      "plane_area_x0_mm2": 0.0,
+      "plane_area_y0_mm2": 0.0,
+      "plane_area_z0_mm2": 22626.397385242883
+    },
+    "kera_poolkera_sektoripuuduga_magnetipesad_15_2x1_2.stl": {
+      "vertices": 164078,
+      "faces": 328152,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "body_count": 1,
+      "volume_mm3": 964191.3129916516,
+      "bounds_mm": [
+        [
+          -84.99887,
+          -84.99887,
+          0.0
+        ],
+        [
+          84.99428,
+          84.99428,
+          84.99428
+        ]
+      ],
+      "plane_area_x0_mm2": 5360.252691864852,
+      "plane_area_y0_mm2": 5360.252691864852,
+      "plane_area_z0_mm2": 17075.533038748195
+    },
+    "kera_kaheksandik_magnetipesad_15_2x1_2.stl": {
+      "vertices": 88110,
+      "faces": 176216,
+      "watertight": true,
+      "winding_consistent": true,
+      "euler_number": 2,
+      "body_count": 1,
+      "volume_mm3": 321069.76690622035,
+      "bounds_mm": [
+        [
+          -4e-05,
+          -4e-05,
+          -4e-05
+        ],
+        [
+          84.98975,
+          84.98975,
+          84.98975
+        ]
+      ],
+      "plane_area_x0_mm2": 5360.252691864853,
+      "plane_area_y0_mm2": 5360.252691864853,
+      "plane_area_z0_mm2": 5550.86434649469
+    }
+  }
+}
