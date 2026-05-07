@@ -3,22 +3,17 @@
   "source_sector": "C:\\Users\\nullyks\\Downloads\\kera_kaheksandik_ultrasile.stl",
   "magnet_diameter_mm": 15.2,
   "magnet_depth_mm": 1.2,
-  "magnet_centers": {
-    "x0_contact_plane": [
-      0.0,
-      36.0,
-      36.0
-    ],
-    "y0_contact_plane": [
-      36.0,
-      0.0,
-      36.0
-    ]
-  },
+  "magnet_contact_plane": "x0",
+  "magnet_center": [
+    0.0,
+    36.0,
+    36.0
+  ],
   "notes": [
     "Cut plane is z=0.",
     "The lower half is a complete hemisphere and has no magnet pockets.",
-    "The upper missing-sector half and octant sector have matching pockets on x=0 and y=0 only.",
+    "The upper missing-sector half and octant sector have one matching pocket pair on x=0 only.",
+    "The y=0 sector contact plane has no magnet pockets to reduce holding force.",
     "No magnet pockets were cut on z=0, the hemisphere glue plane."
   ],
   "outputs": {
@@ -47,13 +42,13 @@
       "plane_area_z0_mm2": 22626.397385242883
     },
     "kera_poolkera_sektoripuuduga_magnetipesad_15_2x1_2.stl": {
-      "vertices": 164078,
-      "faces": 328152,
+      "vertices": 164288,
+      "faces": 328572,
       "watertight": true,
       "winding_consistent": true,
       "euler_number": 2,
       "body_count": 1,
-      "volume_mm3": 964191.3129916516,
+      "volume_mm3": 964408.968727758,
       "bounds_mm": [
         [
           -84.99887,
@@ -67,17 +62,17 @@
         ]
       ],
       "plane_area_x0_mm2": 5360.252691864852,
-      "plane_area_y0_mm2": 5360.252691864852,
+      "plane_area_y0_mm2": 5541.638230786201,
       "plane_area_z0_mm2": 17075.533038748195
     },
     "kera_kaheksandik_magnetipesad_15_2x1_2.stl": {
-      "vertices": 88110,
-      "faces": 176216,
+      "vertices": 88320,
+      "faces": 176636,
       "watertight": true,
       "winding_consistent": true,
       "euler_number": 2,
       "body_count": 1,
-      "volume_mm3": 321069.76690622035,
+      "volume_mm3": 321287.4364809452,
       "bounds_mm": [
         [
           -4e-05,
@@ -91,7 +86,7 @@
         ]
       ],
       "plane_area_x0_mm2": 5360.252691864853,
-      "plane_area_y0_mm2": 5360.252691864853,
+      "plane_area_y0_mm2": 5541.638230786202,
       "plane_area_z0_mm2": 5550.86434649469
     }
   }

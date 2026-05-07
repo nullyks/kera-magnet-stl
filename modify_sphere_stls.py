@@ -20,9 +20,10 @@ MAGNET_RADIUS_MM = MAGNET_DIAMETER_MM / 2.0
 MAGNET_OUTSIDE_EXTENSION_MM = 0.3
 MAGNET_SECTIONS = 128
 
-# One matched magnet pocket on each vertical sector contact plane.
+# One matched magnet pocket pair on one vertical sector contact plane.
 # No pocket is placed on z=0, because that is the hemisphere glue plane.
 MAGNET_CENTER_MM = 36.0
+MAGNET_CONTACT_PLANE = "x0"
 
 
 def load_mesh(path: Path) -> trimesh.Trimesh:
@@ -52,17 +53,15 @@ def cylinder_cutter(axis: tuple[float, float, float], plane_center: tuple[float,
     return cutter
 
 
-def add_sector_magnet_pockets(mesh: trimesh.Trimesh, sector_piece: bool) -> trimesh.Trimesh:
-    """Cut pockets on x=0 and y=0 only.
+def add_sector_magnet_pocket(mesh: trimesh.Trimesh, sector_piece: bool) -> trimesh.Trimesh:
+    """Cut one matched pocket on x=0 only.
 
-    For the removable sector the pockets go into +x and +y. For the upper
-    body half they go into -x and -y, so the magnet centers match after assembly.
+    For the removable sector the pocket goes into +x. For the upper body half
+    it goes into -x, so the magnet centers match after assembly.
     """
     x_axis = (1.0, 0.0, 0.0) if sector_piece else (-1.0, 0.0, 0.0)
-    y_axis = (0.0, 1.0, 0.0) if sector_piece else (0.0, -1.0, 0.0)
     cutters = [
         cylinder_cutter(x_axis, (0.0, MAGNET_CENTER_MM, MAGNET_CENTER_MM)),
-        cylinder_cutter(y_axis, (MAGNET_CENTER_MM, 0.0, MAGNET_CENTER_MM)),
     ]
     result = trimesh.boolean.difference([mesh, *cutters], engine="manifold", check_volume=True)
     result.process(validate=False)
@@ -118,8 +117,8 @@ def main() -> None:
     upper_missing_sector = body.slice_plane(plane_origin=[0, 0, 0], plane_normal=[0, 0, 1], cap=True)
     lower_complete = body.slice_plane(plane_origin=[0, 0, 0], plane_normal=[0, 0, -1], cap=True)
 
-    upper_with_magnets = add_sector_magnet_pockets(upper_missing_sector, sector_piece=False)
-    sector_with_magnets = add_sector_magnet_pockets(sector, sector_piece=True)
+    upper_with_magnets = add_sector_magnet_pocket(upper_missing_sector, sector_piece=False)
+    sector_with_magnets = add_sector_magnet_pocket(sector, sector_piece=True)
 
     outputs = {
         "kera_poolkera_taielik.stl": lower_complete,
@@ -132,14 +131,13 @@ def main() -> None:
         "source_sector": str(SOURCE_SECTOR),
         "magnet_diameter_mm": MAGNET_DIAMETER_MM,
         "magnet_depth_mm": MAGNET_DEPTH_MM,
-        "magnet_centers": {
-            "x0_contact_plane": [0.0, MAGNET_CENTER_MM, MAGNET_CENTER_MM],
-            "y0_contact_plane": [MAGNET_CENTER_MM, 0.0, MAGNET_CENTER_MM],
-        },
+        "magnet_contact_plane": MAGNET_CONTACT_PLANE,
+        "magnet_center": [0.0, MAGNET_CENTER_MM, MAGNET_CENTER_MM],
         "notes": [
             "Cut plane is z=0.",
             "The lower half is a complete hemisphere and has no magnet pockets.",
-            "The upper missing-sector half and octant sector have matching pockets on x=0 and y=0 only.",
+            "The upper missing-sector half and octant sector have one matching pocket pair on x=0 only.",
+            "The y=0 sector contact plane has no magnet pockets to reduce holding force.",
             "No magnet pockets were cut on z=0, the hemisphere glue plane.",
         ],
         "outputs": {},
